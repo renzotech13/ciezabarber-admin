@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { AuthProvider, useAuth } from "@/lib/auth"
 import Login from "@/pages/Login"
+import Restablecer from "@/pages/Restablecer"
 import Bookings from "@/pages/Bookings"
 import Productos from "@/pages/Productos"
 import Servicios from "@/pages/Servicios"
@@ -103,6 +104,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/restablecer" element={<Restablecer />} />
           <Route path="/app/*" element={<GateMovil />} />
           <Route path="*" element={<Gate />} />
         </Routes>

@@ -1,7 +1,8 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { AsistenteIA } from "@/components/Asistente/AsistenteIA"
 import { NavLink, useNavigate } from "react-router-dom"
-import { CalendarDays, Clapperboard, LineChart, LogOut, MessageCircle, ShoppingBag, ScanFace } from "lucide-react"
+import { CalendarDays, Clapperboard, KeyRound, LineChart, LogOut, MessageCircle, ShoppingBag, ScanFace } from "lucide-react"
+import { CambiarContrasenaDialog } from "@/components/CambiarContrasenaDialog"
 import { useAuth } from "@/lib/auth"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils"
  */
 export default function AppMovilShell({ children }: { children: ReactNode }) {
   const { role, barbero, signOut } = useAuth()
+  const [cambiarPass, setCambiarPass] = useState(false)
   const navigate = useNavigate()
   const esDueno = role === "superadmin" || role === "staff"
 
@@ -41,6 +43,14 @@ export default function AppMovilShell({ children }: { children: ReactNode }) {
             {barbero ? `Agenda de ${barbero}` : esDueno ? "Panel del estudio" : "Panel"}
           </div>
         </div>
+        <div className="flex items-center">
+        <button
+          onClick={() => setCambiarPass(true)}
+          aria-label="Cambiar contraseña"
+          className="flex size-11 items-center justify-center text-sidebar-foreground/80 transition-colors hover:text-sidebar-primary"
+        >
+          <KeyRound className="size-4" />
+        </button>
         <button
           onClick={async () => {
             await signOut()
@@ -51,6 +61,7 @@ export default function AppMovilShell({ children }: { children: ReactNode }) {
         >
           <LogOut className="size-4" />
         </button>
+        </div>
       </header>
 
       {/* pb: deja aire para que la barra de pestañas no tape el contenido. */}
@@ -79,6 +90,7 @@ export default function AppMovilShell({ children }: { children: ReactNode }) {
         ))}
       </nav>
       <AsistenteIA movil />
+      <CambiarContrasenaDialog open={cambiarPass} onOpenChange={setCambiarPass} />
     </div>
   )
 }

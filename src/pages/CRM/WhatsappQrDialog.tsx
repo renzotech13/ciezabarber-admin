@@ -124,16 +124,18 @@ export default function WhatsappQrDialog({ open, onOpenChange }: { open: boolean
 
         <div className="grid gap-4 text-sm">
           <p className="text-muted-foreground">
-            Vincula cualquier número de WhatsApp escaneando su QR, como en WhatsApp Web. Lo que le escriban sus clientes entra
-            aquí con la marca «QR», y lo que respondas sale por ese mismo número. El número oficial del bot sigue igual.
+            Vincula un WhatsApp escaneando su QR, como en WhatsApp Web, para que el bot ayude a responder. Lo que le
+            escriban sus clientes entra aquí con la marca «QR» y la respuesta sale por ese mismo número. El número oficial
+            del bot sigue igual.
           </p>
 
           <div className="flex gap-2 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" />
             <p>
-              <strong>No está autorizado por Meta:</strong> WhatsApp puede bloquear el número, sobre todo con envíos masivos o a
-              gente que no escribió primero. Por eso solo se contesta a quien escribe, no salen plantillas ni promociones por
-              aquí (los recordatorios siguen saliendo por el número oficial) y hay un tope de mensajes por minuto.
+              <strong>No está autorizado por Meta:</strong> WhatsApp puede bloquear el número si se usa para envíos masivos.
+              Por eso por aquí <strong>solo salen respuestas</strong>: la del bot al mensaje que acaba de llegar o lo que
+              escribas desde el panel. Nunca plantillas, promociones ni recordatorios (esos siguen por el número oficial), y
+              con tope de mensajes por minuto.
             </p>
           </div>
 
@@ -191,7 +193,7 @@ export default function WhatsappQrDialog({ open, onOpenChange }: { open: boolean
                 <span>
                   <span className="block font-medium">Que el bot conteste en este número</span>
                   <span className="block text-xs text-muted-foreground">
-                    Apagado: los chats de este número entran en «Respondo yo» y contesta una persona (cada chat se puede pasar al bot con su interruptor). Déjalo apagado si es un número personal.
+                    Encendido: el bot responde a quien escriba a este número. Apagado: los chats entran en «Respondo yo» y contesta una persona.
                   </span>
                 </span>
                 <Switch checked={botResponde === true} disabled={botResponde === null} onCheckedChange={cambiarBot} />

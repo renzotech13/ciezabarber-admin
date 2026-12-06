@@ -25,8 +25,9 @@ alter table conversaciones drop constraint if exists conversaciones_canal_check;
 alter table conversaciones add constraint conversaciones_canal_check check (canal in ('api', 'qr'));
 
 -- 3. ¿El bot contesta en el número vinculado? -------------------------------------
--- Apagado por defecto: puede ser un número personal. Se cambia desde el panel.
-alter table configuracion add column if not exists qr_bot_responde boolean not null default false;
+-- Encendido: el número se vincula para que el bot ayude a responder. Se apaga desde el panel.
+-- Por ese número solo salen respuestas (del bot o del panel): nada de plantillas, recordatorios ni masivos.
+alter table configuracion add column if not exists qr_bot_responde boolean not null default true;
 
 -- 4. El inbox muestra por qué número escribió cada cliente --------------------------
 -- Misma vista que la 0010, con `canal` al final (create or replace solo permite agregar columnas al final).

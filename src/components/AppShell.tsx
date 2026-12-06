@@ -1,4 +1,5 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
+import { CambiarContrasenaDialog } from "@/components/CambiarContrasenaDialog"
 import { AsistenteIA } from "@/components/Asistente/AsistenteIA"
 import { NavLink } from "react-router-dom"
 import { useAuth } from "@/lib/auth"
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { session, role, signOut } = useAuth()
+  const [cambiarPass, setCambiarPass] = useState(false)
 
   return (
     <div className="flex min-h-svh bg-background">
@@ -83,6 +85,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="border-t border-sidebar-border px-5 py-4">
           <div className="brand-serif mb-2 truncate text-[12px] text-sidebar-foreground/60">{session?.user.email}</div>
           <button
+            onClick={() => setCambiarPass(true)}
+            className="brand-wide mb-2 block text-[11px] text-sidebar-foreground/85 underline-offset-4 transition-colors hover:text-sidebar-primary hover:underline"
+          >
+            Cambiar contraseña
+          </button>
+          <button
             onClick={() => signOut()}
             className="brand-wide text-[11px] text-sidebar-foreground/85 underline-offset-4 transition-colors hover:text-sidebar-primary hover:underline"
           >
@@ -92,6 +100,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <main className="min-w-0 flex-1 overflow-auto">{children}</main>
       <AsistenteIA />
+      <CambiarContrasenaDialog open={cambiarPass} onOpenChange={setCambiarPass} />
     </div>
   )
 }

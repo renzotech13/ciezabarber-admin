@@ -21,6 +21,8 @@ export type CitaAgenda = {
   notas: string | null
   atencion_notas: string | null
   comprobante_estado: string
+  /** Reserva por día, por orden de llegada (0035). */
+  orden_llegada?: boolean
   clientes: { nombre: string | null; telefono: string }
   services: { name: string }
 }
@@ -89,7 +91,8 @@ export default function Agenda() {
     const { data, error } = await supabase
       .from("citas")
       .select(
-        "id, cliente_id, servicio_id, inicio_utc, fin_utc, estado, barbero, notas, atencion_notas, comprobante_estado, clientes!inner(nombre, telefono), services!inner(name)",
+        // «*» y no la lista de columnas: funciona con o sin la columna orden_llegada (0035).
+        "*, clientes!inner(nombre, telefono), services!inner(name)",
       )
       .gte("inicio_utc", desde)
       .in("estado", ["confirmada", "pendiente_pago", "completada", "no_asistio"])
@@ -193,7 +196,15 @@ export default function Agenda() {
             {delDia.map((cita) => (
               <article key={cita.id} className="border border-border bg-card">
                 <button onClick={() => setDetalle(cita)} className="flex w-full items-start gap-3 p-3 text-left">
-                  <div className="brand-wide tnum shrink-0 text-[19px] leading-none">{horaLima(cita.inicio_utc)}</div>
+                  {cita.orden_llegada ? (
+                    <div className="brand-wide shrink-0 text-[11px] leading-tight text-muted-foreground">
+                      Orden de
+                      <br />
+                      llegada
+                    </div>
+                  ) : (
+                    <div className="brand-wide tnum shrink-0 text-[19px] leading-none">{horaLima(cita.inicio_utc)}</div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[15px] font-semibold">
                       {cita.clientes.nombre?.trim() || cita.clientes.telefono}

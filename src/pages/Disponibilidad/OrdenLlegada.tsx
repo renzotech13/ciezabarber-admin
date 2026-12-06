@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils"
 
 /** Lo mismo que dice el bot si no se escribe otro texto (bot/src/db/repositories/configuracion.ts). */
 const MENSAJE_POR_DEFECTO =
-  "Por la alta demanda de fin de año estamos atendiendo por orden de llegada: no hay horarios para separar. " +
-  "Te atendemos todos los días de 10:00 a. m. a 9:00 p. m. en Jr. Manuel Gonzales Prada 875, Los Olivos, en el " +
-  "orden en que llegues."
+  "Reservas el día y te atendemos por orden de llegada: no hay horas fijas. Ven cuando puedas ese día, de " +
+  "10:00 a. m. a 9:00 p. m., a Jr. Manuel Gonzales Prada 875, Los Olivos. Si al llegar hay otro cliente, esperas " +
+  "tu turno."
 
 /**
  * Campaña «atención por orden de llegada»: encendida, nadie elige hora. La web de reservas muestra solo el aviso, el
@@ -97,9 +97,9 @@ export default function OrdenLlegada() {
             )}
           </h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            Para campañas (fin de año): con esto encendido <strong>nadie elige hora</strong>. La web de reservas muestra
-            solo el aviso y el bot de WhatsApp no ofrece ni agenda horarios. Las citas ya confirmadas se mantienen y las
-            que registres tú aquí en el panel siguen funcionando.
+            Con esto encendido se reserva <strong>el día, sin hora</strong>: la web y el bot de WhatsApp dejan elegir solo
+            el día (y el barbero) y ese día se atiende por orden de llegada. El pago por adelantado sigue igual. Las
+            citas con hora que ya existían se mantienen y las que registres tú aquí en el panel siguen funcionando.
           </p>
         </div>
         <Switch
@@ -112,7 +112,8 @@ export default function OrdenLlegada() {
 
       {!migrada && (
         <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          Falta correr la migración <strong>0032_orden_llegada.sql</strong> en Supabase para poder encender esto.
+          Falta correr la migración <strong>0032_orden_llegada.sql</strong> en Supabase para poder encender esto (y la{" "}
+          <strong>0035_reserva_por_dia.sql</strong> para guardar las reservas por día).
         </p>
       )}
 

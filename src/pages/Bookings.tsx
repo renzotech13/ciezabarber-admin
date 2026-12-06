@@ -437,7 +437,7 @@ export default function Bookings() {
                           <ChevronRight
                             className={cn("size-3.5 text-muted-foreground transition-transform", expandida && "rotate-90")}
                           />
-                          {hora}
+                          {c.orden_llegada ? "Orden de llegada" : hora}
                         </span>
                       </TableCell>
                       <TableCell>

@@ -288,6 +288,8 @@ export const METODO_PAGO_LABEL: Record<MetodoPago, string> = {
 
 export type Cita = {
   id: string
+  /** Reserva por día, por orden de llegada (0035): no tiene hora fija. Falta antes de la migración. */
+  orden_llegada?: boolean
   cliente_id: string
   servicio_id: string
   inicio_utc: string

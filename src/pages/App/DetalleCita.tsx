@@ -10,9 +10,11 @@ import Reagendar from "./Reagendar"
 
 const TZ = "America/Lima"
 
-function fechaLarga(iso: string): string {
+function fechaLarga(iso: string, ordenLlegada = false): string {
   const d = new Date(iso)
-  return `${d.toLocaleDateString("es-PE", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })} · ${d.toLocaleTimeString(
+  const dia = d.toLocaleDateString("es-PE", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })
+  if (ordenLlegada) return `${dia} · por orden de llegada`
+  return `${dia} · ${d.toLocaleTimeString(
     "es-PE",
     { timeZone: TZ, hour: "2-digit", minute: "2-digit" },
   )}`
@@ -114,7 +116,7 @@ export default function DetalleCita({
           <div className="brand-display truncate text-[19px]">
             {cita.clientes.nombre?.trim() || cita.clientes.telefono}
           </div>
-          <div className="brand-serif text-[12px] text-muted-foreground">{fechaLarga(cita.inicio_utc)}</div>
+          <div className="brand-serif text-[12px] text-muted-foreground">{fechaLarga(cita.inicio_utc, cita.orden_llegada === true)}</div>
         </div>
         <button onClick={onCerrar} aria-label="Cerrar" className="flex size-11 shrink-0 items-center justify-center">
           <X className="size-5" />

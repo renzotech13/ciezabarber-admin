@@ -150,7 +150,11 @@ export default function WhatsappQrDialog({ open, onOpenChange }: { open: boolean
             {estado?.telefono && <span className="text-sm font-semibold">{formatoTelefono(estado.telefono)}</span>}
           </div>
 
-          {estado?.error && <p className="text-xs text-muted-foreground">{estado.error}</p>}
+          {estado?.error && (
+            <p className="text-xs text-muted-foreground">
+              {typeof estado.error === "string" ? estado.error : "No se pudo conectar. Inténtalo otra vez."}
+            </p>
+          )}
 
           {e === "esperando_qr" && (
             <div className="grid justify-items-center gap-2">

@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from "react"
 import { AsistenteIA } from "@/components/Asistente/AsistenteIA"
 import { NavLink, useNavigate } from "react-router-dom"
-import { CalendarDays, Clapperboard, KeyRound, LineChart, LogOut, MessageCircle, ShoppingBag, ScanFace } from "lucide-react"
+import { CalendarDays, Clapperboard, KeyRound, LineChart, LogOut, MessageCircle, QrCode, ShoppingBag, ScanFace } from "lucide-react"
 import { CambiarContrasenaDialog } from "@/components/CambiarContrasenaDialog"
+import WhatsappQrDialog from "@/pages/CRM/WhatsappQrDialog"
 import { useAuth } from "@/lib/auth"
 import { cn } from "@/lib/utils"
 
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils"
 export default function AppMovilShell({ children }: { children: ReactNode }) {
   const { role, barbero, signOut } = useAuth()
   const [cambiarPass, setCambiarPass] = useState(false)
+  const [qrAbierto, setQrAbierto] = useState(false)
   const navigate = useNavigate()
   const esDueno = role === "superadmin" || role === "staff"
 
@@ -44,6 +46,16 @@ export default function AppMovilShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="flex items-center">
+        {/* Vincular el otro WhatsApp por QR para que el bot ayude a responder. El bot solo deja a dueño y recepción. */}
+        {esDueno && (
+          <button
+            onClick={() => setQrAbierto(true)}
+            aria-label="Vincular WhatsApp por QR"
+            className="flex size-11 items-center justify-center text-sidebar-foreground/80 transition-colors hover:text-sidebar-primary"
+          >
+            <QrCode className="size-4" />
+          </button>
+        )}
         <button
           onClick={() => setCambiarPass(true)}
           aria-label="Cambiar contraseña"
@@ -91,6 +103,7 @@ export default function AppMovilShell({ children }: { children: ReactNode }) {
       </nav>
       <AsistenteIA movil />
       <CambiarContrasenaDialog open={cambiarPass} onOpenChange={setCambiarPass} />
+      {esDueno && <WhatsappQrDialog open={qrAbierto} onOpenChange={setQrAbierto} />}
     </div>
   )
 }
